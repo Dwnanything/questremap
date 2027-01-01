@@ -29,7 +29,8 @@ data class ControllerDevice(
 class ControllerInputMonitor(context: Context) {
     private val inputManager = context.getSystemService(Context.INPUT_SERVICE) as InputManager
 
-    fun devices(): List<InputDevice> = inputManager.inputDeviceIds.mapNotNull(inputManager::getInputDevice)
+    fun devices(): List<InputDevice> =
+        inputManager.inputDeviceIds.mapNotNull { inputManager.getInputDevice(it) }
 
     fun controllerDevices(): List<ControllerDevice> = devices()
         .filter { isGameController(it) }

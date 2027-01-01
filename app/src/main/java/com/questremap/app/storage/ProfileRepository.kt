@@ -30,7 +30,7 @@ class ProfileRepository(context: Context) {
                         target = Control.valueOf(mapping.getString("target")),
                         enabled = mapping.optBoolean("enabled", true)
                     )
-                }.distinctBy { it.source }
+                }.distinctBy { it.source }.toMutableList()
                 ControllerProfile(
                     id = item.getString("id"),
                     name = item.getString("name"),
