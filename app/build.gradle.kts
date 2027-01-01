@@ -19,7 +19,7 @@ android {
     defaultConfig {
         applicationId = "com.questremap.app"
         minSdk = 29
-        targetSdk = 32
+        targetSdk = 33
         versionCode = 1
         versionName = "1.0"
     }

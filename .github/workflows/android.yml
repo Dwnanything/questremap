@@ -102,33 +102,27 @@ jobs:
           )
           PY
 
+      - name: Build debug APK
+        run: ./gradlew --no-daemon assembleDebug
+
       - name: Build signed release APK
         if: steps.signing.outputs.available == 'true'
         run: ./gradlew --no-daemon assembleRelease
 
-      - name: Build debug APK
-        if: steps.signing.outputs.available != 'true'
-        run: ./gradlew --no-daemon assembleDebug
-
-      - name: Select APK artifact
-        id: apk
-        if: success()
-        env:
-          SIGNED: ${{ steps.signing.outputs.available }}
-        run: |
-          if [[ "$SIGNED" == "true" ]]; then
-            echo "path=app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_OUTPUT"
-            echo "name=questremap-release-apk" >> "$GITHUB_OUTPUT"
-          else
-            echo "path=app/build/outputs/apk/debug/app-debug.apk" >> "$GITHUB_OUTPUT"
-            echo "name=questremap-debug-apk" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Upload APK artifact
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.apk.outputs.name }}
-          path: ${{ steps.apk.outputs.path }}
+          name: questremap-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload signed release APK
+        if: steps.signing.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: questremap-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
 
